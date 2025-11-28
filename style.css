@@ -1,0 +1,275 @@
+/* ПОДКЛЮЧЕНИЕ КАСТОМНОГО ШРИФТА */
+@font-face {
+    font-family: 'Handel Gothic';
+    src: url('HandelGothicBTRusbyme.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* --- ОБЩИЙ СБРОС И ОСНОВНОЙ МАКЕТ --- */
+body {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden; 
+    display: flex;
+    flex-direction: column; 
+    font-family: 'Handel Gothic', sans-serif; 
+    background-color: #000;
+    color: white;
+    -webkit-tap-highlight-color: transparent; 
+    touch-action: manipulation; 
+}
+
+/* --- ВЕРХНЯЯ ПАНЕЛЬ И ГРАДИЕНТ --- */
+#top-bar {
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 120px; 
+    
+    /* Верхний градиент: от 100% черного (опасити 14%) до 0% черного */
+    background: linear-gradient(
+        to bottom, 
+        rgba(0, 0, 0, 0.14) 0%, 
+        rgba(0, 0, 0, 0) 100%
+    );
+    
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    box-sizing: border-box;
+    z-index: 20; 
+}
+
+.app-title {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.top-icon {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.top-icon img {
+    width: 100%;
+    height: auto;
+}
+
+/* --- КОНТЕЙНЕР ВИДЕО/ИЗОБРАЖЕНИЯ --- */
+#view-container {
+    flex-grow: 1; /* Занимает все доступное пространство */
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#camera-stream, #display-image {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Важно для адаптивности */
+}
+
+#photo-canvas {
+    display: none; /* Всегда скрыт */
+}
+
+/* --- ОВЕРЛЕЙ ТЕКСТА И РАМКИ --- */
+#overlay-text {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+#brackets-svg {
+    position: absolute;
+    width: 90%; 
+    height: 90%;
+    object-fit: contain;
+    opacity: 0.5;
+}
+
+#overlay-label {
+    position: relative;
+    font-size: 20px;
+    font-weight: 500;
+    text-align: center;
+    opacity: 0.7;
+    line-height: 1.2;
+}
+
+/* --- НИЖНЯЯ ПАНЕЛЬ С КНОПКАМИ --- */
+#bottom-panel {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 0;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 20; 
+    background: linear-gradient(
+        to top, 
+        rgba(0, 0, 0, 0.5) 0%, 
+        rgba(0, 0, 0, 0) 100%
+    );
+}
+
+.bottom-icon {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px; 
+    color: white;
+    cursor: pointer;
+    opacity: 0.7;
+}
+
+.capture-button-style {
+    /* Основная круглая кнопка */
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: white;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.1s;
+}
+
+.capture-button-style img {
+    width: 60%;
+    height: auto;
+}
+
+.capture-button-style:active {
+    transform: scale(0.95);
+}
+
+
+#result-panel {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 175px; /* 🛑 ИСПРАВЛЕНО НА 145px */
+    z-index: 30; 
+    
+    /* Стили прямоугольника */
+    border-radius: 40px 40px 0 0; /* Закругление верхних углов */
+    padding: 30px 30px;
+    box-sizing: border-box;
+    
+    /* Flexbox для расположения текста и кнопки (space-between) */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: column;
+    
+    /* Анимация: Изначально скрыт внизу */
+    transform: translateY(100%);
+    transition: transform 0.4s ease-out;
+}
+
+#result-panel.show {
+    /* При появлении поднимаем его в видимую область */
+    transform: translateY(0);
+}
+
+#result-panel.hidden {
+    display: none; /* Скрываем, когда не используется */
+}
+
+/* Текст внутри панели результатов */
+#result-text {
+    font-family: sans-serif; 
+    font-size: 20px;
+    font-weight: 600; 
+    color: white; /* Цвет по умолчанию (для зеленого и красного градиента) */
+    text-align: center;
+    width: 100%;
+    flex-direction: column;
+    display: flex;
+    
+}
+#result-content{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Кнопка "Еще фото" */
+#reset-button {
+    width: 100%;
+    height: 60px;
+    background-color: transparent;
+    border: 2px solid white; 
+    border-radius: 40px; 
+    font-size: 16px;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-family: sans-serif;
+    font-weight: 600;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* Цвет текста по умолчанию */
+    color: white;
+    transition: background-color 0.1s, color 0.1s;
+}
+
+/* Состояние нажатия кнопки */
+#reset-button:active {
+    /* При нажатии: бэкграунд белый, текст берет цвет прямоугольника (устанавливается JS) */
+    background-color: white;
+}
+
+.grade-good {
+    background: linear-gradient(22deg, #5E7D27 100%, #6A8A30 62%, #81A441 16%);
+}
+
+/* Градиент: Яблоко Плохое (красный) */
+.grade-bad {
+    background: linear-gradient(22deg, #9F2222 100%, #AD2222 62%, #BF2929 16%);
+}
+
+/* Градиент: Не Яблоко (оранжевый) */
+.grade-neutral {
+    background: linear-gradient(22deg, #EF9241 100%, #EEA552 62%, #FBAC67 16%);
+}
+.show{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+#result-text span{
+    font-size: 20px;
+}
